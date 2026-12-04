@@ -34,9 +34,8 @@ def configure(cfg):
             cfg.options, "rcf_enable_warnings", False)
 
     cfg.check_cfg(package='zlib', args='--libs --cflags')
-    cfg.check_boost(lib='system', uselib_store='BOOST4RCF')
-    cfg.check_boost(lib='serialization system', uselib_store='BOOST4RCF_WSERIALIZATION')
-    cfg.check_boost(lib='filesystem serialization system', uselib_store='BOOST4RCF_WSERIALIZATION_WFS')
+    cfg.check_boost(lib='serialization', uselib_store='BOOST4RCF_WSERIALIZATION')
+    cfg.check_boost(lib='filesystem serialization', uselib_store='BOOST4RCF_WSERIALIZATION_WFS')
 
     cfg.check_boost(lib='program_options', uselib_store='BOOST_PO')
 
@@ -107,7 +106,6 @@ def build(bld):
         flags = copy.deepcopy(common_flags)
         if s == 'rcf-sf-only': # pure sf
             flags['use'].extend([
-                'BOOST4RCF',
                 'RCF_SF_ONLY'
                 ])
         if s == 'rcf-boost-only': # pure boost
